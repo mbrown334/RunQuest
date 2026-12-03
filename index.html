@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RunQuest">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>RunQuest</title>
+<style>
+:root{--bg:#080e19;--panel:#111c2c;--panel2:#172438;--line:#26374d;--text:#edf4f5;--muted:#9aabba;--green:#36d399;--gold:#f4c76b;--blue:#72a9ff;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1a3550 0%,var(--bg) 58%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 14px}
+.brand{display:flex;align-items:center;gap:10px}.brandmark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#1b755d,#173d46);display:grid;place-items:center;font-size:22px;border:1px solid #438b78}
+h1{font-size:21px;letter-spacing:1.5px;margin:0;font-weight:850}.subbrand{color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:2px}
+.level-pill{border:1px solid #8a713d;background:#2a2419;color:var(--gold);padding:7px 11px;border-radius:99px;font-size:12px;font-weight:800}
+.page{display:none}.page.active{display:block}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--green);font-weight:800;text-transform:uppercase}
+.hero{background:linear-gradient(135deg,#172b3a,#10221f 75%);border:1px solid #31514d;border-radius:20px;padding:19px;margin:4px 0 14px;position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;right:20px;top:10px;font-size:80px;color:#ffffff0a}
+.hero-top{display:flex;justify-content:space-between;align-items:start}.level{font-size:38px;font-weight:900;line-height:1.1;margin:5px 0;color:#fff}.rank{color:var(--gold);font-size:12px;font-weight:700}
+.xp-line{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:14px 0 7px}.bar{height:9px;border-radius:10px;background:#26384a;overflow:hidden}.bar>span{display:block;height:100%;background:linear-gradient(90deg,#28b981,#a5e6a8);border-radius:10px;width:0;transition:width .3s}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}.stat .label{color:var(--muted);font-size:11px}.stat .value{font-size:25px;font-weight:850;margin-top:5px}.stat .unit{font-size:11px;color:var(--muted);font-weight:500}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}.section-head h2{font-size:15px;margin:0}.muted{color:var(--muted)}.small{font-size:11px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.quest-row,.achievement-row,.run-row{display:flex;align-items:center;gap:12px}.quest-icon,.ach-icon{width:38px;height:38px;border-radius:12px;background:#203448;display:grid;place-items:center;font-size:19px;flex-shrink:0}
+.grow{flex:1;min-width:0}.quest-title,.run-title{font-weight:750;font-size:13px}.quest-desc{font-size:11px;color:var(--muted);margin-top:4px}.reward{color:var(--gold);font-size:11px;font-weight:800;white-space:nowrap}
+.nav{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#0b1422ed;backdrop-filter:blur(16px);border-top:1px solid #253449;display:flex;justify-content:space-around}
+.nav button{border:0;background:transparent;color:#8092a6;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 10px;min-width:55px}.nav button b{font-size:19px;font-weight:500}.nav button.active{color:var(--green)}
+.primary{border:0;border-radius:12px;background:linear-gradient(100deg,#26b77f,#43d6a0);color:#06251c;font-weight:850;padding:13px 16px;width:100%;margin-top:8px}
+.secondary{border:1px solid var(--line);background:#1b2a3e;color:var(--text);border-radius:10px;padding:9px 12px;font-weight:700}
+.danger{color:var(--red);border-color:#713b47;background:#301e2a}
+form label{display:block;font-size:11px;color:var(--muted);margin:12px 0 5px}input,textarea{width:100%;border:1px solid #33465d;background:#0b1523;color:var(--text);border-radius:10px;padding:12px;outline:none}input:focus,textarea:focus{border-color:var(--green)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-grid>div{min-width:0}
+.chip{display:inline-block;padding:5px 8px;border-radius:99px;background:#203449;color:#b9cad8;font-size:10px;margin:3px 3px 0 0}
+.achievement-row.locked{opacity:.48}.achievement-row.unlocked .ach-icon{background:#3b3320;color:var(--gold);border:1px solid #826b3b}
+.empty{text-align:center;padding:28px 15px;color:var(--muted);font-size:13px}.empty .big{font-size:34px;margin-bottom:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1}
+.toast{position:fixed;z-index:20;left:50%;bottom:90px;transform:translateX(-50%);background:#e4fff3;color:#073522;padding:11px 16px;border-radius:12px;font-weight:800;font-size:12px;box-shadow:0 8px 30px #0008;display:none;max-width:90%;text-align:center}
+.note{font-size:11px;line-height:1.5;color:var(--muted)}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.stat .value{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="brandmark">⚔️</div><div><h1>RUNQUEST</h1><div class="subbrand">THE RUNNER'S GUILD</div></div></div><div class="level-pill" id="headerLevel">LVL 1</div></header>
+
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="hero-top"><div><div class="eyebrow">Adventurer rank</div><div class="level" id="levelText">Level 1</div><div class="rank" id="rankText">Novice Runner · Prestige 0</div></div><div style="font-size:34px">🏅</div></div>
+  <div class="xp-line"><span id="xpText">0 / 500 XP</span><span id="xpPercent">0%</span></div><div class="bar"><span id="xpBar"></span></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><div class="label">LIFETIME DISTANCE</div><div class="value" id="milesStat">0.0 <span class="unit">mi</span></div></div>
+  <div class="stat"><div class="label">TOTAL RUNS</div><div class="value" id="runsStat">0</div></div>
+  <div class="stat"><div class="label">LONGEST RUN</div><div class="value" id="longestStat">0.0 <span class="unit">mi</span></div></div>
+  <div class="stat"><div class="label">ACHIEVEMENTS</div><div class="value" id="achStat">0 <span class="unit">unlocked</span></div></div>
+ </div>
+ <div class="section-head"><h2>Active quests</h2><button class="secondary" onclick="showPage('quests')">View all</button></div>
+ <div id="homeQuests"></div>
+ <div class="section-head"><h2>Recent adventures</h2><button class="secondary" onclick="showPage('history')">History</button></div>
+ <div id="recentRuns"></div>
+ <button class="primary" onclick="showPage('add')">＋ LOG A RUN</button>
+</section>
+
+<section class="page" id="add">
+ <div class="section-head"><h2>Log an adventure</h2><span class="chip">+100 XP / mile · +25 XP / run</span></div>
+ <div class="card">
+ <form id="runForm">
+  <label for="runDate">Run date</label><input id="runDate" type="date" required>
+  <div class="form-grid"><div><label for="distance">Distance (miles)</label><input id="distance" type="number" min="0.01" max="500" step="0.01" placeholder="3.10" required></div><div><label for="duration">Duration (minutes)</label><input id="duration" type="number" min="0.1" max="2000" step="0.1" placeholder="32" required></div></div>
+  <label for="runNotes">Notes (optional)</label><textarea id="runNotes" rows="3" placeholder="How did it feel? Route, weather, effort..."></textarea>
+  <button class="primary" type="submit">COMPLETE RUN · EARN XP</button>
+ </form></div>
+ <p class="note">Your run is saved on this device. Pace is calculated automatically. You can edit or delete entries from History. Avoid entering private route or location details in notes.</p>
+</section>
+
+<section class="page" id="quests">
+ <div class="section-head"><h2>Guild quests</h2><span class="chip">Refreshes as you progress</span></div>
+ <div id="questList"></div>
+ <p class="note">Quest progress is based on runs logged in RunQuest. Quest rewards are awarded once per quest cycle.</p>
+</section>
+
+<section class="page" id="achievements">
+ <div class="section-head"><h2>Achievement hall</h2><span class="chip" id="achCount">0 unlocked</span></div>
+ <div id="achievementList"></div>
+</section>
+
+<section class="page" id="history">
+ <div class="section-head"><h2>Run history</h2><button class="secondary" onclick="exportData()">Export backup</button></div>
+ <div id="historyList"></div>
+ <div class="card"><div class="quest-title">Backup / restore</div><p class="note">Export a JSON backup regularly. Importing a backup replaces the current RunQuest data on this device.</p><div class="actions"><button class="secondary" onclick="exportData()">Export data</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept="application/json" hidden></div></div>
+</section>
+
+<section class="page" id="profile">
+ <div class="section-head"><h2>Adventurer profile</h2></div>
+ <div class="card"><div class="eyebrow">Current title</div><div style="font-size:24px;font-weight:900;margin:6px 0" id="profileTitle">Novice Runner</div><div class="note">Your running journey, one quest at a time.</div><div style="margin-top:15px" id="profileStats"></div></div>
+ <div class="card"><div class="quest-title">How progression works</div><p class="note">• 100 XP per mile<br>• 25 bonus XP per logged run<br>• 500 XP per level<br>• Every 5,000 total XP earns a Prestige rank<br>• Prestige never resets your mileage or achievements</p></div>
+ <div class="card"><div class="quest-title">Data & privacy</div><p class="note">RunQuest stores your game data in this browser on this device. It does not connect to Apple Health, Nike Run Club, or a cloud account. Anyone with access to this browser profile may be able to view the data.</p><div class="actions"><button class="secondary" onclick="exportData()">Export backup</button><button class="secondary danger" onclick="resetData()">Reset all progress</button></div></div>
+</section>
+</div>
+<nav class="nav">
+ <button class="active" data-page="home" onclick="showPage('home')"><b>⌂</b>Home</button>
+ <button data-page="quests" onclick="showPage('quests')"><b>⚑</b>Quests</button>
+ <button data-page="achievements" onclick="showPage('achievements')"><b>✧</b>Badges</button>
+ <button data-page="history" onclick="showPage('history')"><b>☷</b>History</button>
+ <button data-page="profile" onclick="showPage('profile')"><b>♙</b>Profile</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='runquest_v1';
+const blank=()=>({runs:[],xp:0,prestige:0,claimed:{},created:new Date().toISOString()});
+let data=load();
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return x&&Array.isArray(x.runs)?x:blank()}catch(e){return blank()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function totalMiles(){return data.runs.reduce((s,r)=>s+Number(r.distance),0)}
+function level(){return Math.floor(data.xp/500)+1}
+function xpInLevel(){return data.xp%500}
+function longest(){return data.runs.reduce((m,r)=>Math.max(m,Number(r.distance)),0)}
+function pace(r){return r.duration/r.distance}
+function fmtPace(v){if(!isFinite(v))return'—';let m=Math.floor(v),s=Math.round((v-m)*60);if(s===60){m++;s=0}return m+':'+String(s).padStart(2,'0')+'/mi'}
+function title(){let l=level();return l>=30?'Mythic Roadrunner':l>=20?'Legendary Strider':l>=10?'Elite Pathfinder':l>=5?'Trail Champion':'Novice Runner'}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',2400)}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='add'&&!document.getElementById('runDate').value)document.getElementById('runDate').value=new Date().toISOString().slice(0,10);render();window.scrollTo(0,0)}
+const achievementDefs=[
+ ['first','🌱','First Steps','Log your first run',()=>data.runs.length>=1],
+ ['10','🥉','Ten-Mile Trek','Reach 10 lifetime miles',()=>totalMiles()>=10],
+ ['25','🥈','Quarter Century','Reach 25 lifetime miles',()=>totalMiles()>=25],
+ ['50','🥇','Fifty-Mile Scout','Reach 50 lifetime miles',()=>totalMiles()>=50],
+ ['100','💯','Century Runner','Reach 100 lifetime miles',()=>totalMiles()>=100],
+ ['250','🛡️','Road Veteran','Reach 250 lifetime miles',()=>totalMiles()>=250],
+ ['500','⚔️','Five Hundred Club','Reach 500 lifetime miles',()=>totalMiles()>=500],
+ ['1000','👑','Thousand-Mile Legend','Reach 1,000 lifetime miles',()=>totalMiles()>=1000],
+ ['5k','🏁','5K Conqueror','Complete a run of at least 3.1 miles',()=>data.runs.some(r=>r.distance>=3.1)],
+ ['10k','🏆','10K Conqueror','Complete a run of at least 6.2 miles',()=>data.runs.some(r=>r.distance>=6.2)],
+ ['half','🌄','Half-Marathon Hero','Complete a run of at least 13.1 miles',()=>data.runs.some(r=>r.distance>=13.1)],
+ ['full','🐉','Marathon Slayer','Complete a run of at least 26.2 miles',()=>data.runs.some(r=>r.distance>=26.2)],
+ ['longest','📈','Record Breaker','Log a run of at least 5 miles',()=>longest()>=5],
+ ['10runs','🗡️','Consistent Adventurer','Log 10 runs',()=>data.runs.length>=10]
+];
+function unlocked(){return achievementDefs.filter(a=>a[4]())}
+const questDefs=[
+ {id:'daily',icon:'☀️',name:'Daily Trail',desc:'Log a run today',reward:75,progress:()=>data.runs.some(r=>r.date===new Date().toISOString().slice(0,10))?1:0,target:1,cycle:()=>new Date().toISOString().slice(0,10)},
+ {id:'weekly',icon:'🧭',name:'Weekly Explorer',desc:'Run 5 miles this week',reward:150,progress:()=>sumSince(daysAgo(6)),target:5,cycle:()=>weekKey()},
+ {id:'monthly',icon:'🌙',name:'Monthly Journey',desc:'Run 20 miles this month',reward:400,progress:()=>sumMonth(),target:20,cycle:()=>new Date().toISOString().slice(0,7)}
+];
+function daysAgo(n){let d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)}
+function weekKey(){let d=new Date(),day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toISOString().slice(0,10)}
+function sumSince(date){return data.runs.filter(r=>r.date>=date).reduce((s,r)=>s+Number(r.distance),0)}
+function sumMonth(){let m=new Date().toISOString().slice(0,7);return data.runs.filter(r=>r.date.startsWith(m)).reduce((s,r)=>s+Number(r.distance),0)}
+function checkQuests(){let gained=0;questDefs.forEach(q=>{let key=q.id+'_'+q.cycle();if(q.progress()>=q.target&&!data.claimed[key]){data.claimed[key]=true;data.xp+=q.reward;gained+=q.reward}});return gained}
+function questHTML(q){let p=Math.min(q.target,q.progress()),done=p>=q.target;return `<div class="card"><div class="quest-row"><div class="quest-icon">${q.icon}</div><div class="grow"><div class="quest-title">${q.name}</div><div class="quest-desc">${q.desc}</div><div class="bar" style="margin-top:9px"><span style="width:${p/q.target*100}%"></span></div><div class="quest-desc">${p.toFixed(1)} / ${q.target} mi${q.target===1?'':' · '+Math.round(p/q.target*100)+'%'}</div></div><div class="reward">${done?'✓ CLAIMED':'+'+q.reward+' XP'}</div></div></div>`}
+function render(){
+ let miles=totalMiles(),ach=unlocked().length;
+ document.getElementById('headerLevel').textContent='LVL '+level();
+ document.getElementById('levelText').textContent='Level '+level();
+ document.getElementById('rankText').textContent=title()+' · Prestige '+Math.floor(data.xp/5000);
+ document.getElementById('xpText').textContent=xpInLevel()+' / 500 XP';document.getElementById('xpPercent').textContent=Math.floor(xpInLevel()/5)+'%';document.getElementById('xpBar').style.width=(xpInLevel()/5)+'%';
+ document.getElementById('milesStat').innerHTML=miles.toFixed(1)+' <span class="unit">mi</span>';document.getElementById('runsStat').textContent=data.runs.length;document.getElementById('longestStat').innerHTML=longest().toFixed(1)+' <span class="unit">mi</span>';document.getElementById('achStat').innerHTML=ach+' <span class="unit">unlocked</span>';
+ document.getElementById('homeQuests').innerHTML=questDefs.map(questHTML).join('');
+ let recent=[...data.runs].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,3);
+ document.getElementById('recentRuns').innerHTML=recent.length?recent.map(runCard).join(''):'<div class="card empty"><div class="big">🏃</div>Your adventure begins with your first run.</div>';
+ document.getElementById('questList').innerHTML=questDefs.map(questHTML).join('');
+ document.getElementById('achCount').textContent=ach+' / '+achievementDefs.length+' unlocked';
+ document.getElementById('achievementList').innerHTML=achievementDefs.map(a=>{let yes=a[4]();return `<div class="card achievement-row ${yes?'unlocked':'locked'}"><div class="ach-icon">${a[1]}</div><div class="grow"><div class="quest-title">${a[2]}</div><div class="quest-desc">${a[3]}</div></div><span class="reward">${yes?'UNLOCKED':'LOCKED'}</span></div>`}).join('');
+ let sorted=[...data.runs].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+ document.getElementById('historyList').innerHTML=sorted.length?sorted.map(runCard).join(''):'<div class="card empty"><div class="big">📜</div>No runs recorded yet.</div>';
+ document.getElementById('profileTitle').textContent=title();
+ document.getElementById('profileStats').innerHTML=`<div class="quest-desc">LIFETIME MILES</div><div style="font-size:26px;font-weight:850">${miles.toFixed(2)} mi</div><div class="quest-desc" style="margin-top:12px">TOTAL XP · ${data.xp.toLocaleString()}</div><div class="quest-desc">PRESTIGE · ${data.prestige}</div><div class="quest-desc">PERSONAL BEST · ${longest().toFixed(2)} mi</div>`;
+}
+function runCard(r){return `<div class="card"><div class="run-row"><div class="quest-icon">🏃</div><div class="grow"><div class="run-title">${Number(r.distance).toFixed(2)} mi · ${fmtPace(pace(r))}</div><div class="quest-desc">${escapeHTML(r.date)} · ${Number(r.duration).toFixed(1)} min${r.notes?' · '+escapeHTML(r.notes):''}</div></div><div class="reward">+${Math.round(r.xp)} XP</div></div><div class="actions"><button class="secondary" onclick="editRun(${r.id})">Edit</button><button class="secondary danger" onclick="deleteRun(${r.id})">Delete</button></div></div>`}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('runForm').addEventListener('submit',e=>{e.preventDefault();let distance=Number(document.getElementById('distance').value),duration=Number(document.getElementById('duration').value),date=document.getElementById('runDate').value,notes=document.getElementById('runNotes').value.trim();if(!(distance>0&&duration>0&&date)){toast('Check your run details');return}let xp=Math.round(distance*100+25);data.runs.push({id:Date.now(),date,distance,duration,notes,xp});data.xp+=xp;let bonus=checkQuests();save();e.target.reset();document.getElementById('runDate').value=new Date().toISOString().slice(0,10);toast('Run complete! +'+xp+(bonus?' XP · Quest bonus +'+bonus+' XP':''));showPage('home')});
+function deleteRun(id){if(!confirm('Delete this run? Your XP and mileage will be recalculated.'))return;data.runs=data.runs.filter(r=>r.id!==id);recalculate();save();toast('Run deleted')}
+function editRun(id){let r=data.runs.find(x=>x.id===id);if(!r)return;let d=prompt('Distance in miles:',r.distance);if(d===null)return;let t=prompt('Duration in minutes:',r.duration);if(t===null)return;let date=prompt('Date (YYYY-MM-DD):',r.date);if(date===null)return;let n=prompt('Notes:',r.notes||'');if(n===null)return;if(!(Number(d)>0&&Number(t)>0&&/^\d{4}-\d{2}-\d{2}$/.test(date))){toast('Invalid values');return}r.distance=Number(d);r.duration=Number(t);r.date=date;r.notes=n;recalculate();save();toast('Run updated')}
+function recalculate(){data.xp=data.runs.reduce((s,r)=>s+Math.round(r.distance*100+25),0);data.claimed={};checkQuests()}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='runquest-backup.json';a.click();URL.revokeObjectURL(url);toast('Backup exported')}
+document.getElementById('importFile').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let x=JSON.parse(reader.result);if(!Array.isArray(x.runs)||typeof x.xp!=='number')throw Error();if(!confirm('Replace current RunQuest progress with this backup?'))return;data=x;save();toast('Backup restored')}catch(err){toast('That backup file is not valid')}e.target.value=''};reader.readAsText(f)});
+function resetData(){if(!confirm('This permanently resets all RunQuest progress in this browser. Export a backup first if needed. Continue?'))return;if(!confirm('Are you absolutely sure?'))return;data=blank();save();toast('Progress reset')}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script>
+</body></html>

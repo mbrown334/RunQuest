@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#0b1220">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="RunQuest">
+<meta name="apple-mobile-web-app-title" content="RunQuest 3.0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>RunQuest</title>
+<title>RunQuest 3.0</title>
 <style>
 :root{--bg:#080e19;--panel:#111c2c;--panel2:#172438;--line:#26374d;--text:#edf4f5;--muted:#9aabba;--green:#36d399;--gold:#f4c76b;--blue:#72a9ff;--red:#ff7777}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1a3550 0%,var(--bg) 58%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
@@ -55,13 +55,42 @@ form label{display:block;font-size:11px;color:var(--muted);margin:12px 0 5px}inp
 .legend-dot.locked-dot{background:#7d8992}
 #worldRunner{transition:transform .45s ease}
 
+
+/* RUNQUEST 3.0 visual system */
+:root{--gold:#ffd36d;--violet:#a66cff;--cyan:#69d8ff}
+body{background:radial-gradient(ellipse at 50% -15%,#25345c 0%,#0a1020 52%,#070b14 100%)}
+.app{max-width:980px;padding-left:12px;padding-right:12px}
+header{padding:12px 4px 10px}.brandmark{background:linear-gradient(145deg,#5941a2,#153b67);border-color:#8b79dc;box-shadow:0 0 18px #7452c844}
+h1{font-size:23px}.subbrand{font-size:9px;color:#b7b7d6}
+.player-hud{background:linear-gradient(135deg,#111b31,#1b2541 65%,#151a32);border:1px solid #4a4d79;border-radius:18px;padding:12px;margin:0 0 14px;box-shadow:0 12px 28px #0005,inset 0 1px #ffffff12}
+.hud-player{display:grid;grid-template-columns:42px minmax(110px,1fr) minmax(120px,1.3fr);gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid #ffffff18}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:23px;background:linear-gradient(145deg,#345caa,#17284c);border:2px solid #f3c96c;box-shadow:0 0 12px #7c8eff55}
+.hud-ident{min-width:0;display:flex;flex-direction:column;gap:3px}.hud-ident strong{font-size:13px;color:#fff}.hud-ident span,.hud-xp span{font-size:8px;letter-spacing:1px;color:#aebbd4;font-weight:800}
+.hud-xp>div:first-child{display:flex;justify-content:space-between;gap:6px;align-items:center;margin-bottom:5px}.hud-xp b{font-size:10px;color:#f5d47f;white-space:nowrap}.hud-track{height:8px;border-radius:9px;background:#090f21;overflow:hidden;border:1px solid #465078}.hud-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7654e8,#c58aff);border-radius:9px;box-shadow:0 0 12px #9d6dff;transition:width .3s}
+.resource-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding-top:10px}.resource{min-width:0;display:grid;grid-template-columns:auto 1fr;column-gap:5px;align-items:center;background:#ffffff08;border:1px solid #ffffff12;border-radius:10px;padding:7px 6px}.resource>span{font-size:15px;grid-row:span 2}.resource small{font-size:7px;letter-spacing:.6px;color:#aebbd4;font-weight:850;white-space:nowrap}.resource b{font-size:15px;color:#fff;line-height:1.2;overflow:hidden;text-overflow:ellipsis}
+.world-map-shell{padding:0;border-radius:18px;border:1px solid #58618b;background:#0b1326;box-shadow:0 14px 34px #0008;overflow:hidden}
+.world-map-top{padding:12px 13px 10px;font-size:9px;color:#e4d9ff;background:linear-gradient(90deg,#1c2542,#15172c)}
+.world-art-wrap{position:relative;width:100%;overflow:hidden;background:#111b31}.world-art{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.runner-marker{position:absolute;left:12%;top:72%;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:linear-gradient(145deg,#f8d77d,#a86a22);border:2px solid #fff2c0;box-shadow:0 0 0 5px #ffd36d44,0 0 20px #ffcf62;transform:translate(-50%,-50%);transition:left .65s ease,top .65s ease;z-index:2}.runner-marker:after{content:"YOU";position:absolute;top:35px;font-size:7px;letter-spacing:1px;font-weight:900;color:#fff;background:#12182b;border:1px solid #e7c66b;border-radius:8px;padding:2px 5px}
+.world-map-legend{background:#10182b;color:#c6cce0}.world-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 16px}.world-info-card{background:linear-gradient(145deg,#18233c,#10192b);border:1px solid #3d4c70;border-radius:14px;padding:12px}.world-info-card .eyebrow{color:#d4b56d}.world-info-card h3{font-size:14px;margin:5px 0;color:#fff}.world-info-card p{font-size:10px;color:#b4bfd4;line-height:1.4;margin:5px 0}.world-info-card .bar{margin-top:8px;background:#080f1f}.world-info-card .bar>span{background:linear-gradient(90deg,#ffd36d,#64d9c0)}
+.section-head h2{color:#f1e5c6}.hero{background:linear-gradient(135deg,#1d2d51,#17223b 75%);border-color:#4d5682}.hero .bar>span{background:linear-gradient(90deg,#8a63f5,#d19bff)}.stat{background:linear-gradient(145deg,#18243b,#101a2c);border-color:#354568}.stat .value{color:#fff}.nav{background:#0b1020ed;border-top-color:#3a4566}.nav button.active{color:#ffd36d}.primary{background:linear-gradient(100deg,#8d62f5,#c18aff);color:#160b2d}.secondary{background:#1a2540;border-color:#465477}.rpg-card{background:linear-gradient(145deg,#1a2742,#10192c);border-color:#3d4b70}
+@media(max-width:420px){.app{padding-left:9px;padding-right:9px}.hud-player{grid-template-columns:36px minmax(88px,.9fr) minmax(105px,1.2fr);gap:7px}.avatar{width:35px;height:35px}.hud-ident strong{font-size:11px}.hud-ident span{font-size:7px}.hud-xp b{font-size:9px}.resource{padding:6px 4px;column-gap:3px}.resource>span{font-size:13px}.resource small{font-size:6px;letter-spacing:.3px}.resource b{font-size:13px}.world-info-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><div class="brandmark">⚔️</div><div><h1>RUNQUEST</h1><div class="subbrand">THE RUNNER'S GUILD · VERSION 2.0</div></div></div><div class="level-pill" id="headerLevel">LVL 1</div></header>
+<header><div class="brand"><div class="brandmark">⚔️</div><div><h1>RUNQUEST</h1><div class="subbrand">YOUR RUNNING ADVENTURE · VERSION 3.0</div></div></div><div class="level-pill" id="headerLevel">LVL 1</div></header>
+<div class="player-hud" aria-label="Player progress">
+ <div class="hud-player"><div class="avatar">🏃</div><div class="hud-ident"><strong id="hudTitle">Novice Runner</strong><span id="hudLevel">LEVEL 1 · PRESTIGE 0</span></div><div class="hud-xp"><div><span>EXPERIENCE</span><b id="hudXp">0 / 500 XP</b></div><div class="hud-track"><i id="hudXpBar"></i></div></div></div>
+ <div class="resource-grid">
+  <div class="resource"><span>🏃</span><small>TOTAL MILES</small><b id="hudMiles">0.0</b></div>
+  <div class="resource"><span>🪙</span><small>COINS</small><b id="hudCoins">0</b></div>
+  <div class="resource"><span>💎</span><small>GEMS</small><b id="hudGems">0</b></div>
+  <div class="resource"><span>🔥</span><small>DAY STREAK</small><b id="hudStreak">0</b></div>
+ </div>
+</div>
 
-<section class="page active" id="home">
+<section class="page" id="home">
  <div class="hero">
   <div class="hero-top"><div><div class="eyebrow">Adventurer rank</div><div class="level" id="levelText">Level 1</div><div class="rank" id="rankText">Novice Runner · Prestige 0</div></div><div style="font-size:34px">🏅</div></div>
   <div class="xp-line"><span id="xpText">0 / 500 XP</span><span id="xpPercent">0%</span></div><div class="bar"><span id="xpBar"></span></div>
@@ -112,99 +141,31 @@ form label{display:block;font-size:11px;color:var(--muted);margin:12px 0 5px}inp
  <div class="section-head"><h2>Adventurer profile</h2></div>
  <div class="card"><div class="eyebrow">Current title</div><div style="font-size:24px;font-weight:900;margin:6px 0" id="profileTitle">Novice Runner</div><div class="note">Your running journey, one quest at a time.</div><div style="margin-top:15px" id="profileStats"></div></div>
  <div class="card"><div class="quest-title">How progression works</div><p class="note">• 100 XP per mile<br>• 25 bonus XP per logged run<br>• 500 XP per level<br>• Earn 1 skill point per level gained<br>• Earn coins from runs<br>• Ascend at 5,000 current XP for Prestige<br>• Prestige keeps runs, mileage, achievements, skills, and gear</p></div>
- <div class="card"><div class="quest-title">RunQuest 2.0</div><p class="note">Unlock regions with lifetime miles. Earn coins from runs, spend skill points on skills, collect equipment, and defeat bosses at mileage milestones. At 5,000 current XP, choose to ascend for Prestige.</p></div><div class="card"><div class="quest-title">Data & privacy</div><p class="note">RunQuest stores your game data in this browser on this device. It does not connect to Apple Health, Nike Run Club, or a cloud account. Anyone with access to this browser profile may be able to view the data.</p><div class="actions"><button class="secondary" onclick="exportData()">Export backup</button><button class="secondary danger" onclick="resetData()">Reset all progress</button></div></div>
+ <div class="card"><div class="quest-title">RunQuest 3.0</div><p class="note">Explore the illustrated world map, move your adventurer with lifetime mileage, collect coins and gems, and build your running streak. Unlock regions with lifetime miles. Earn coins from runs, spend skill points on skills, collect equipment, and defeat bosses at mileage milestones. At 5,000 current XP, choose to ascend for Prestige.</p></div><div class="card"><div class="quest-title">Data & privacy</div><p class="note">RunQuest stores your game data in this browser on this device. It does not connect to Apple Health, Nike Run Club, or a cloud account. Anyone with access to this browser profile may be able to view the data.</p><div class="actions"><button class="secondary" onclick="exportData()">Export backup</button><button class="secondary danger" onclick="resetData()">Reset all progress</button></div></div>
 </section>
 </div>
 
-<section class="page" id="world"><div class="section-head"><h2>World of RunQuest</h2><span class="chip" id="worldMiles"></span></div>
+<section class="page active" id="world"><div class="section-head"><h2>THE WORLD</h2><span class="chip" id="worldMiles"></span></div>
 <div class="world-map-shell">
- <div class="world-map-top"><span>THE REALMS OF RUNQUEST</span><span id="mapProgressLabel">0% explored</span></div>
- <svg class="world-map" viewBox="0 0 360 720" role="img" aria-label="Fantasy world map showing the route through seven regions">
-  <defs>
-   <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#294c45"/><stop offset=".52" stop-color="#203c3d"/><stop offset="1" stop-color="#182b3c"/></linearGradient>
-   <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#102d40"/><stop offset="1" stop-color="#091827"/></linearGradient>
-   <linearGradient id="route" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d27a"/><stop offset="1" stop-color="#39d7a0"/></linearGradient>
-   <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  </defs>
-  <rect width="360" height="720" rx="18" fill="url(#sea)"/>
-  <path d="M26 650 Q4 590 30 530 Q9 472 39 418 Q12 350 44 294 Q22 228 53 172 Q37 104 91 48 Q148 8 222 27 Q291 15 330 84 Q353 148 324 202 Q350 270 321 329 Q345 395 311 454 Q339 520 305 572 Q282 649 218 682 Q112 714 26 650Z" fill="url(#land)" stroke="#668b78" stroke-width="2"/>
-  <path d="M42 620 Q78 576 45 527 T61 422 T71 310 T96 195 T139 66" fill="none" stroke="#9cb89a" stroke-opacity=".13" stroke-width="2"/>
-  <path d="M295 610 Q257 558 294 500 T277 390 T289 280 T255 160" fill="none" stroke="#9cb89a" stroke-opacity=".13" stroke-width="2"/>
-  <!-- Starting Village -->
-  <g transform="translate(28 610)">
-   <path d="M0 35 L0 18 L18 3 L36 18 V35Z" fill="#c18a55" stroke="#f0c58a" stroke-width="2"/>
-   <path d="M-4 19 L18 -1 L40 19" fill="none" stroke="#e7bb79" stroke-width="5"/>
-   <rect x="14" y="23" width="9" height="12" fill="#4b3026"/>
-   <path d="M48 37 L48 22 L61 10 L74 22 V37Z" fill="#9b7450" stroke="#e1bd83" stroke-width="2"/>
-   <path d="M45 23 L61 7 L77 23" fill="none" stroke="#e7bb79" stroke-width="4"/>
-  </g>
-  <!-- Whispering Woods -->
-  <g fill="#174c3c" stroke="#5a9b6d" stroke-width="2">
-   <path d="M230 570 L248 530 L266 570Z"/><path d="M253 585 L274 535 L295 585Z"/><path d="M278 566 L295 520 L312 566Z"/>
-   <path d="M207 548 L224 510 L241 548Z"/><path d="M236 535 L252 498 L268 535Z"/>
-  </g>
-  <!-- Emerald Mountains -->
-  <g stroke="#a8c7c0" stroke-width="2" stroke-linejoin="round">
-   <path d="M35 454 L82 376 L125 454Z" fill="#627d83"/><path d="M75 454 L133 350 L190 454Z" fill="#45666f"/><path d="M112 454 L155 389 L194 454Z" fill="#718a8b"/>
-   <path d="M82 376 L69 399 L85 394 L95 409Z" fill="#edf1dd" stroke="none"/><path d="M133 350 L114 385 L137 378 L150 395Z" fill="#edf1dd" stroke="none"/>
-  </g>
-  <!-- Forgotten Kingdom -->
-  <g transform="translate(250 305)" stroke="#d5bd8a" stroke-width="2" fill="#9b8662">
-   <path d="M0 55 V17 L14 27 V9 L29 22 V0 L44 22 V9 L59 27 V17 L73 55Z"/>
-   <path d="M23 55 V38 Q36 18 49 38 V55Z" fill="#33404a"/>
-   <path d="M-3 55 H76" stroke-width="4"/>
-  </g>
-  <!-- Dragonlands volcano -->
-  <g transform="translate(43 192)">
-   <path d="M0 70 L32 0 L53 35 L73 9 L105 70Z" fill="#684b48" stroke="#c17b62" stroke-width="3"/>
-   <path d="M24 18 L32 0 L41 16 L35 13Z" fill="#f5a45d"/>
-   <path d="M61 28 L73 9 L84 28 L75 24Z" fill="#f5a45d"/>
-   <path d="M36 45 Q50 32 63 48" fill="none" stroke="#ffcf72" stroke-width="5"/>
-  </g>
-  <!-- Celestial portal -->
-  <g transform="translate(246 98)" fill="none" stroke="#8e9fff">
-   <ellipse cx="30" cy="28" rx="27" ry="37" stroke-width="5"/>
-   <ellipse cx="30" cy="28" rx="18" ry="28" stroke="#d8c8ff" stroke-width="2"/>
-   <path d="M30 -17 V-30 M30 66 V79 M-7 28 H-20 M67 28 H80" stroke-width="2"/>
-   <path d="M30 -3 L36 20 L30 44 L24 20Z" fill="#b9c8ff" stroke="none"/>
-  </g>
-  <!-- Mythic Horizon -->
-  <g transform="translate(105 24)" fill="#f4d47d">
-   <path d="M28 0 L35 20 L56 22 L40 36 L45 57 L28 45 L10 57 L16 36 L0 22 L21 20Z" stroke="#fff0bd" stroke-width="2"/>
-   <circle cx="28" cy="29" r="6" fill="#fff7d6"/>
-  </g>
-  <!-- Route and progress -->
-  <path id="worldRouteBase" d="M65 650 L275 555 L105 445 L286 340 L95 245 L276 135 L133 55" fill="none" stroke="#d8c99a" stroke-opacity=".35" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 10"/>
-  <path id="worldRouteProgress" d="M65 650 L275 555 L105 445 L286 340 L95 245 L276 135 L133 55" fill="none" stroke="url(#route)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1000" stroke-dasharray="0 1000" filter="url(#glow)"/>
-  <!-- Region markers -->
-  <g class="map-node" transform="translate(65 650)"><circle r="17" fill="#142c2c" stroke="#f0cf83" stroke-width="3"/><text text-anchor="middle" y="6" font-size="18">🏡</text><text x="23" y="5" class="map-label">STARTING VILLAGE</text></g>
-  <g class="map-node" transform="translate(275 555)"><circle r="17" fill="#142c2c" stroke="#83bd8c" stroke-width="3"/><text text-anchor="middle" y="6" font-size="18">🌲</text><text x="-22" y="-26" text-anchor="end" class="map-label">WHISPERING WOODS</text></g>
-  <g class="map-node" transform="translate(105 445)"><circle r="17" fill="#142c2c" stroke="#a9c9d0" stroke-width="3"/><text text-anchor="middle" y="6" font-size="18">⛰️</text><text x="23" y="-20" class="map-label">EMERALD MOUNTAINS</text></g>
-  <g class="map-node" transform="translate(286 340)"><circle r="17" fill="#142c2c" stroke="#d6bd8b" stroke-width="3"/><text text-anchor="middle" y="6" font-size="18">🏰</text><text x="-22" y="-25" text-anchor="end" class="map-label">FORGOTTEN KINGDOM</text></g>
-  <g class="map-node" transform="translate(95 245)"><circle r="17" fill="#142c2c" stroke="#e18d66" stroke-width="3"/><text text-anchor="middle" y="6" font-size="18">🐉</text><text x="23" y="-20" class="map-label">DRAGONLANDS</text></g>
-  <g class="map-node" transform="translate(276 135)"><circle r="17" fill="#142c2c" stroke="#aeb9ff" stroke-width="3"/><text text-anchor="middle" y="6" font-size="18">🌌</text><text x="-22" y="-25" text-anchor="end" class="map-label">CELESTIAL FRONTIER</text></g>
-  <g class="map-node" transform="translate(133 55)"><circle r="17" fill="#142c2c" stroke="#f5dc8e" stroke-width="3"/><text text-anchor="middle" y="6" font-size="18">✨</text><text x="23" y="5" class="map-label">MYTHIC HORIZON</text></g>
-  <!-- Moving adventurer -->
-  <g id="worldRunner" transform="translate(65 650)" filter="url(#glow)">
-   <circle r="15" fill="#f5d27a" stroke="#fff4c7" stroke-width="3"/>
-   <text text-anchor="middle" y="7" font-size="21">🧙</text>
-  </g>
- </svg>
- <div class="world-map-legend"><span><i class="legend-dot explored"></i>Explored</span><span><i class="legend-dot locked-dot"></i>Not yet reached</span><span>🧙 Your adventurer</span></div>
+ <div class="world-map-top"><span>✦ THE REALMS OF RUNQUEST ✦</span><span id="mapProgressLabel">0% EXPLORED</span></div>
+ <div class="world-art-wrap"><img class="world-art" src="world-map.jpg" alt="Illustrated fantasy world showing the Starting Village, Whispering Woods, Emerald Mountains, Forgotten Kingdom, Dragonlands, Celestial Frontier, and Mythic Horizon"><div class="runner-marker" id="worldRunner" aria-label="Your current position">🏃</div></div>
+ <div class="world-map-legend"><span><i class="legend-dot explored"></i>Unlocked regions</span><span><i class="legend-dot locked-dot"></i>Future adventures</span><span>🏃 Your position moves with lifetime miles</span></div>
 </div>
-<div class="card"><div class="eyebrow">Current region</div><h2 id="currentRegion"></h2><p class="note" id="regionDesc"></p><div class="bar"><span id="regionBar"></span></div><p class="note" id="regionProgress"></p></div><div class="section-head"><h2>Region milestones</h2><span class="chip">Lifetime miles</span></div><div id="regionList"></div></section>
+<div class="world-info-grid"><div class="world-info-card"><div class="eyebrow">CURRENT REGION</div><h3 id="currentRegion">Starting Village</h3><p id="regionDesc">Every great adventure begins somewhere.</p></div><div class="world-info-card"><div class="eyebrow">NEXT DESTINATION</div><h3 id="nextRegionName">Whispering Woods</h3><p id="regionProgress">25 miles to unlock</p><div class="bar"><span id="regionBar"></span></div></div></div>
+<div class="section-head"><h2>Region milestones</h2><span class="chip">Lifetime miles</span></div><div id="regionList"></div>
+</section>
 <section class="page" id="skills"><div class="section-head"><h2>Skill tree</h2><span class="chip" id="skillPoints"></span></div><div class="card"><p class="note">Earn one skill point each time you gain a level. Skills provide in-game rewards.</p></div><div id="skillList"></div></section>
 <section class="page" id="gear"><div class="section-head"><h2>Equipment & treasury</h2><span class="chip" id="coinCount"></span></div><div class="card"><p class="note">Earn coins from runs and spend them on equipment.</p></div><div id="gearList"></div><div class="section-head"><h2>Inventory</h2></div><div id="inventoryList"></div></section>
 <section class="page" id="bosses"><div class="section-head"><h2>Boss challenges</h2></div><div class="card"><p class="note">Bosses unlock through lifetime mileage milestones. No extra workout is required.</p></div><div id="bossList"></div></section>
 
 <nav class="nav">
- <button class="active" data-page="home" onclick="showPage('home')"><b>⌂</b>Home</button>
+ <button data-page="home" onclick="showPage('home')"><b>⌂</b>Home</button>
  <button data-page="quests" onclick="showPage('quests')"><b>⚑</b>Quests</button>
  <button data-page="achievements" onclick="showPage('achievements')"><b>✧</b>Badges</button>
  <button data-page="history" onclick="showPage('history')"><b>☷</b>History</button>
  <button data-page="profile" onclick="showPage('profile')"><b>♙</b>Profile</button>
 
-<button data-page="world" onclick="showPage('world')"><b>🌍</b>World</button>
+<button class="active" data-page="world" onclick="showPage('world')"><b>🌍</b>World</button>
 <button data-page="skills" onclick="showPage('skills')"><b>✦</b>Skills</button>
 <button data-page="gear" onclick="showPage('gear')"><b>🛡</b>Gear</button>
 <button data-page="bosses" onclick="showPage('bosses')"><b>🐉</b>Bosses</button>
@@ -214,12 +175,14 @@ form label{display:block;font-size:11px;color:var(--muted);margin:12px 0 5px}inp
 const KEY='runquest_v1';
 const blank=()=>({runs:[],xp:0,prestige:0,claimed:{},created:new Date().toISOString()});
 let data=load();
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(!x||!Array.isArray(x.runs))return blank();if(typeof x.lifetimeXp!=='number')x.lifetimeXp=Number(x.xp)||0;if(typeof x.coins!=='number')x.coins=0;if(typeof x.skillPoints!=='number')x.skillPoints=0;if(!x.skills)x.skills={endurance:0,speed:0,consistency:0,explorer:0};if(!x.inventory)x.inventory=[];if(!x.bosses)x.bosses={};if(!x.equipped)x.equipped='';x.version=2;return x}catch(e){return blank()}}
-function save(){data.version=2;localStorage.setItem(KEY,JSON.stringify(data));render()}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(!x||!Array.isArray(x.runs))return blank();if(typeof x.lifetimeXp!=='number')x.lifetimeXp=Number(x.xp)||0;if(typeof x.coins!=='number')x.coins=0;if(typeof x.skillPoints!=='number')x.skillPoints=0;if(!x.skills)x.skills={endurance:0,speed:0,consistency:0,explorer:0};if(!x.inventory)x.inventory=[];if(!x.bosses)x.bosses={};if(!x.equipped)x.equipped='';if(typeof x.gems!=='number')x.gems=0;if(!x.regionGemClaims)x.regionGemClaims={};x.version=3;return x}catch(e){return blank()}}
+function save(){data.version=3;localStorage.setItem(KEY,JSON.stringify(data));render()}
 function totalMiles(){return data.runs.reduce((s,r)=>s+Number(r.distance),0)}
 function level(){return Math.floor(data.xp/500)+1}
 function xpInLevel(){return data.xp%500}
 function longest(){return data.runs.reduce((m,r)=>Math.max(m,Number(r.distance)),0)}
+function currentStreak(){let days=[...new Set(data.runs.map(r=>r.date))].sort().reverse();if(!days.length)return 0;let today=new Date();today.setHours(0,0,0,0);let start=new Date(days[0]+'T00:00:00');let diff=Math.round((today-start)/86400000);if(diff>1)return 0;let streak=0,expected=new Date(start);for(const day of days){let d=new Date(day+'T00:00:00');if(Math.round((expected-d)/86400000)===0){streak++;expected.setDate(expected.getDate()-1)}else if(d<expected)break;}return streak}
+function grantRegionGems(){if(!data.regionGemClaims)data.regionGemClaims={};regions.forEach((r,i)=>{if(totalMiles()>=r[1]&&!data.regionGemClaims[i]){data.regionGemClaims[i]=true;data.gems=(data.gems||0)+(i===0?0:5)}})}
 function pace(r){return r.duration/r.distance}
 function fmtPace(v){if(!isFinite(v))return'—';let m=Math.floor(v),s=Math.round((v-m)*60);if(s===60){m++;s=0}return m+':'+String(s).padStart(2,'0')+'/mi'}
 function title(){let l=level();return l>=30?'Mythic Roadrunner':l>=20?'Legendary Strider':l>=10?'Elite Pathfinder':l>=5?'Trail Champion':'Novice Runner'}
@@ -267,27 +230,21 @@ function renderRPG(){
  document.getElementById('regionDesc').textContent=r[3];
  document.getElementById('regionBar').style.width=(n?Math.min(100,(m-r[1])/(n[1]-r[1])*100):100)+'%';
  document.getElementById('regionProgress').textContent=n?Math.max(0,n[1]-m).toFixed(1)+' mi to '+n[0]:'All regions explored';
- const routePoints=[[65,650],[275,555],[105,445],[286,340],[95,245],[276,135],[133,55]];
  const mileMarks=regions.map(x=>x[1]);
- const maxMiles=mileMarks[mileMarks.length-1];
- const exploredPct=Math.min(100,m/maxMiles*100);
- const progressPath=document.getElementById('worldRouteProgress');
- if(progressPath)progressPath.setAttribute('stroke-dasharray',`${Math.min(1000,exploredPct*10)} 1000`);
+ const exploredPct=Math.min(100,m/1000*100);
  const label=document.getElementById('mapProgressLabel');
- if(label)label.textContent=Math.floor(exploredPct)+'% explored';
- let seg=0;
- while(seg<mileMarks.length-2&&m>=mileMarks[seg+1])seg++;
+ if(label)label.textContent=Math.floor(exploredPct)+'% EXPLORED';
+ // Approximate the adventurer's journey across the illustrated map.
+ const routePoints=[[12,72],[40,66],[34,40],[55,43],[66,25],[87,39],[89,19]];
+ let seg=0;while(seg<mileMarks.length-2&&m>=mileMarks[seg+1])seg++;
  const span=mileMarks[seg+1]-mileMarks[seg];
  const t=span>0?Math.max(0,Math.min(1,(m-mileMarks[seg])/span)):0;
  const px=routePoints[seg][0]+(routePoints[seg+1][0]-routePoints[seg][0])*t;
  const py=routePoints[seg][1]+(routePoints[seg+1][1]-routePoints[seg][1])*t;
  const runner=document.getElementById('worldRunner');
- if(runner)runner.setAttribute('transform',`translate(${px} ${py})`);
- document.querySelectorAll('.map-node').forEach((node,index)=>{
-   node.style.opacity=m>=mileMarks[index]?'1':'.42';
- });
-
- document.getElementById('regionList').innerHTML=regions.map(x=>`<div class="rpg-card ${m>=x[1]?'':'locked'}"><div class="quest-row"><div class="quest-icon">${x[2]}</div><div class="grow"><h3>${x[0]}</h3><p>${x[3]}</p><div class="rpg-meta">${m>=x[1]?'UNLOCKED':'LOCKED · '+x[1]+' lifetime miles'}</div></div></div></div>`).join('');
+ if(runner){runner.style.left=px+'%';runner.style.top=py+'%';}
+ const nextEl=document.getElementById('nextRegionName');if(nextEl)nextEl.textContent=n?n[0]:'All regions discovered';
+ document.getElementById('regionList').innerHTML=regions.map((x,idx)=>`<div class="rpg-card ${m>=x[1]?'':'locked'}"><div class="quest-row"><div class="quest-icon">${x[2]}</div><div class="grow"><h3>${x[0]}</h3><p>${x[3]}</p><div class="rpg-meta">${m>=x[1]?(idx===0?'STARTING POINT':'UNLOCKED · +5 💎'):'LOCKED · '+x[1]+' lifetime miles'}</div></div></div></div>`).join('');
  document.getElementById('skillPoints').textContent=(data.skillPoints||0)+' skill points';
  document.getElementById('skillList').innerHTML=skills.map(s=>{let v=sr(s[0]),can=(data.skillPoints||0)>0&&v<5;return `<div class="rpg-card"><h3>${s[2]} ${s[1]}</h3><p>${s[3]}</p><div class="skill-level">RANK ${v} / 5</div><div class="bar" style="margin:9px 0"><span style="width:${v*20}%"></span></div><button class="secondary" ${can?'':'disabled'} onclick="upgradeSkill('${s[0]}')">${v===5?'MAX RANK':can?'Spend 1 skill point':'Need a skill point'}</button></div>`}).join('');
  document.getElementById('coinCount').textContent=(data.coins||0)+' coins';
@@ -304,6 +261,19 @@ function ascend(){if(data.xp<5000){toast('You need 5,000 current XP');return}if(
 
 function render(){
  let miles=totalMiles(),ach=unlocked().length;
+ const gemsBefore=data.gems||0;
+ grantRegionGems();
+ if((data.gems||0)!==gemsBefore){data.version=3;localStorage.setItem(KEY,JSON.stringify(data));}
+ const streak=currentStreak();
+ document.getElementById('hudTitle').textContent=title();
+ document.getElementById('hudLevel').textContent='LEVEL '+level()+' · PRESTIGE '+(data.prestige||0);
+ document.getElementById('hudXp').textContent=xpInLevel().toLocaleString()+' / 500 XP';
+ document.getElementById('hudXpBar').style.width=(xpInLevel()/5)+'%';
+ document.getElementById('hudMiles').textContent=miles.toFixed(1);
+ document.getElementById('hudCoins').textContent=(data.coins||0).toLocaleString();
+ document.getElementById('hudGems').textContent=(data.gems||0).toLocaleString();
+ document.getElementById('hudStreak').textContent=streak;
+
  document.getElementById('headerLevel').textContent='LVL '+level();
  document.getElementById('levelText').textContent='Level '+level();
  document.getElementById('rankText').textContent=title()+' · Prestige '+Math.floor(data.xp/5000);
@@ -318,7 +288,7 @@ function render(){
  let sorted=[...data.runs].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
  document.getElementById('historyList').innerHTML=sorted.length?sorted.map(runCard).join(''):'<div class="card empty"><div class="big">📜</div>No runs recorded yet.</div>';
  document.getElementById('profileTitle').textContent=title();
- document.getElementById('profileStats').innerHTML=`<div class="quest-desc">LIFETIME MILES</div><div style="font-size:26px;font-weight:850">${miles.toFixed(2)} mi</div><div class="quest-desc">CURRENT XP · ${data.xp.toLocaleString()}</div><div class="quest-desc">LIFETIME XP · ${(data.lifetimeXp||data.xp).toLocaleString()}</div><div class="quest-desc">PRESTIGE · ${data.prestige}</div><div class="quest-desc">COINS · ${(data.coins||0).toLocaleString()}</div><div class="quest-desc">PERSONAL BEST · ${longest().toFixed(2)} mi</div><button class="secondary" style="width:100%;margin-top:12px" onclick="ascend()" ${data.xp>=5000?'':'disabled'}>ASCEND · 5,000 XP</button>`;
+ document.getElementById('profileStats').innerHTML=`<div class="quest-desc">LIFETIME MILES</div><div style="font-size:26px;font-weight:850">${miles.toFixed(2)} mi</div><div class="quest-desc">CURRENT XP · ${data.xp.toLocaleString()}</div><div class="quest-desc">LIFETIME XP · ${(data.lifetimeXp||data.xp).toLocaleString()}</div><div class="quest-desc">PRESTIGE · ${data.prestige}</div><div class="quest-desc">COINS · ${(data.coins||0).toLocaleString()}</div><div class="quest-desc">GEMS · ${(data.gems||0).toLocaleString()}</div><div class="quest-desc">CURRENT STREAK · ${currentStreak()} days</div><div class="quest-desc">PERSONAL BEST · ${longest().toFixed(2)} mi</div><button class="secondary" style="width:100%;margin-top:12px" onclick="ascend()" ${data.xp>=5000?'':'disabled'}>ASCEND · 5,000 XP</button>`;
  renderRPG();
 }
 function runCard(r){return `<div class="card"><div class="run-row"><div class="quest-icon">🏃</div><div class="grow"><div class="run-title">${Number(r.distance).toFixed(2)} mi · ${fmtPace(pace(r))}</div><div class="quest-desc">${escapeHTML(r.date)} · ${Number(r.duration).toFixed(1)} min${r.notes?' · '+escapeHTML(r.notes):''}</div></div><div class="reward">+${Math.round(r.xp)} XP</div></div><div class="actions"><button class="secondary" onclick="editRun(${r.id})">Edit</button><button class="secondary danger" onclick="deleteRun(${r.id})">Delete</button></div></div>`}
@@ -338,6 +308,7 @@ function completeRun(){
   data.skillPoints=(data.skillPoints||0)+Math.max(0,level()-before);
   data.coins=(data.coins||0)+10+Math.floor(distance*5)+sr('speed')*2;
   const bonus=checkQuests();
+  grantRegionGems();
   save();
   document.getElementById('runForm').reset();
   document.getElementById('runDate').value=new Date().toISOString().slice(0,10);

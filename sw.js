@@ -1,4 +1,4 @@
-const CACHE = 'runquest-v3-shell';
+const CACHE = 'runquest-v3-0-1-shell';
 const CORE = ['./', './index.html', './world-map.jpg', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {

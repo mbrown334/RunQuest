@@ -173,7 +173,7 @@ h1{font-size:23px}.subbrand{font-size:9px;color:#b7b7d6}
 <div class="toast" id="toast"></div>
 <script>
 const KEY='runquest_v1';
-const blank=()=>({runs:[],xp:0,prestige:0,claimed:{},created:new Date().toISOString()});
+const blank=()=>({runs:[],xp:0,lifetimeXp:0,prestige:0,claimed:{},coins:0,skillPoints:0,skills:{endurance:0,speed:0,consistency:0,explorer:0},inventory:[],bosses:{},equipped:'',gems:0,regionGemClaims:{},version:3,created:new Date().toISOString()});
 let data=load();
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(!x||!Array.isArray(x.runs))return blank();if(typeof x.lifetimeXp!=='number')x.lifetimeXp=Number(x.xp)||0;if(typeof x.coins!=='number')x.coins=0;if(typeof x.skillPoints!=='number')x.skillPoints=0;if(!x.skills)x.skills={endurance:0,speed:0,consistency:0,explorer:0};if(!x.inventory)x.inventory=[];if(!x.bosses)x.bosses={};if(!x.equipped)x.equipped='';if(typeof x.gems!=='number')x.gems=0;if(!x.regionGemClaims)x.regionGemClaims={};x.version=3;return x}catch(e){return blank()}}
 function save(){data.version=3;localStorage.setItem(KEY,JSON.stringify(data));render()}

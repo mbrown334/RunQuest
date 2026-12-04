@@ -29,8 +29,8 @@ h1{font-size:21px;letter-spacing:1.5px;margin:0;font-weight:850}.subbrand{color:
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
 .quest-row,.achievement-row,.run-row{display:flex;align-items:center;gap:12px}.quest-icon,.ach-icon{width:38px;height:38px;border-radius:12px;background:#203448;display:grid;place-items:center;font-size:19px;flex-shrink:0}
 .grow{flex:1;min-width:0}.quest-title,.run-title{font-weight:750;font-size:13px}.quest-desc{font-size:11px;color:var(--muted);margin-top:4px}.reward{color:var(--gold);font-size:11px;font-weight:800;white-space:nowrap}
-.nav{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#0b1422ed;backdrop-filter:blur(16px);border-top:1px solid #253449;display:flex;justify-content:space-around}
-.nav button{border:0;background:transparent;color:#8092a6;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 10px;min-width:55px}.nav button b{font-size:19px;font-weight:500}.nav button.active{color:var(--green)}
+.nav{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:8px 7px calc(8px + env(safe-area-inset-bottom));background:#0b1422ed;backdrop-filter:blur(16px);border-top:1px solid #253449;display:flex;justify-content:flex-start;gap:3px;overflow-x:auto;scrollbar-width:none}
+.nav button{border:0;background:transparent;color:#8092a6;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 8px;min-width:55px;flex:0 0 auto}.nav button b{font-size:19px;font-weight:500}.nav button.active{color:var(--green)}
 .primary{border:0;border-radius:12px;background:linear-gradient(100deg,#26b77f,#43d6a0);color:#06251c;font-weight:850;padding:13px 16px;width:100%;margin-top:8px}
 .secondary{border:1px solid var(--line);background:#1b2a3e;color:var(--text);border-radius:10px;padding:9px 12px;font-weight:700}
 .danger{color:var(--red);border-color:#713b47;background:#301e2a}
@@ -42,12 +42,12 @@ form label{display:block;font-size:11px;color:var(--muted);margin:12px 0 5px}inp
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1}
 .toast{position:fixed;z-index:20;left:50%;bottom:90px;transform:translateX(-50%);background:#e4fff3;color:#073522;padding:11px 16px;border-radius:12px;font-weight:800;font-size:12px;box-shadow:0 8px 30px #0008;display:none;max-width:90%;text-align:center}
 .note{font-size:11px;line-height:1.5;color:var(--muted)}
-@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.stat .value{font-size:28px}}
+.rpg-card{background:linear-gradient(145deg,#17283b,#101b2a);border:1px solid #30445d;border-radius:15px;padding:14px;margin-bottom:10px}.rpg-card.locked{opacity:.55}.rpg-card h3{font-size:14px;margin:0 0 6px}.rpg-card p{font-size:11px;color:var(--muted);line-height:1.45}.rpg-meta{font-size:11px;color:var(--gold);font-weight:800}.skill-level{color:var(--green);font-size:11px;font-weight:800}@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.stat .value{font-size:28px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="brand"><div class="brandmark">⚔️</div><div><h1>RUNQUEST</h1><div class="subbrand">THE RUNNER'S GUILD</div></div></div><div class="level-pill" id="headerLevel">LVL 1</div></header>
+<header><div class="brand"><div class="brandmark">⚔️</div><div><h1>RUNQUEST</h1><div class="subbrand">THE RUNNER'S GUILD · VERSION 2.0</div></div></div><div class="level-pill" id="headerLevel">LVL 1</div></header>
 
 <section class="page active" id="home">
  <div class="hero">
@@ -99,24 +99,35 @@ form label{display:block;font-size:11px;color:var(--muted);margin:12px 0 5px}inp
 <section class="page" id="profile">
  <div class="section-head"><h2>Adventurer profile</h2></div>
  <div class="card"><div class="eyebrow">Current title</div><div style="font-size:24px;font-weight:900;margin:6px 0" id="profileTitle">Novice Runner</div><div class="note">Your running journey, one quest at a time.</div><div style="margin-top:15px" id="profileStats"></div></div>
- <div class="card"><div class="quest-title">How progression works</div><p class="note">• 100 XP per mile<br>• 25 bonus XP per logged run<br>• 500 XP per level<br>• Every 5,000 total XP earns a Prestige rank<br>• Prestige never resets your mileage or achievements</p></div>
- <div class="card"><div class="quest-title">Data & privacy</div><p class="note">RunQuest stores your game data in this browser on this device. It does not connect to Apple Health, Nike Run Club, or a cloud account. Anyone with access to this browser profile may be able to view the data.</p><div class="actions"><button class="secondary" onclick="exportData()">Export backup</button><button class="secondary danger" onclick="resetData()">Reset all progress</button></div></div>
+ <div class="card"><div class="quest-title">How progression works</div><p class="note">• 100 XP per mile<br>• 25 bonus XP per logged run<br>• 500 XP per level<br>• Earn 1 skill point per level gained<br>• Earn coins from runs<br>• Ascend at 5,000 current XP for Prestige<br>• Prestige keeps runs, mileage, achievements, skills, and gear</p></div>
+ <div class="card"><div class="quest-title">RunQuest 2.0</div><p class="note">Unlock regions with lifetime miles. Earn coins from runs, spend skill points on skills, collect equipment, and defeat bosses at mileage milestones. At 5,000 current XP, choose to ascend for Prestige.</p></div><div class="card"><div class="quest-title">Data & privacy</div><p class="note">RunQuest stores your game data in this browser on this device. It does not connect to Apple Health, Nike Run Club, or a cloud account. Anyone with access to this browser profile may be able to view the data.</p><div class="actions"><button class="secondary" onclick="exportData()">Export backup</button><button class="secondary danger" onclick="resetData()">Reset all progress</button></div></div>
 </section>
 </div>
+
+<section class="page" id="world"><div class="section-head"><h2>World of RunQuest</h2><span class="chip" id="worldMiles"></span></div><div class="card"><div class="eyebrow">Current region</div><h2 id="currentRegion"></h2><p class="note" id="regionDesc"></p><div class="bar"><span id="regionBar"></span></div><p class="note" id="regionProgress"></p></div><div id="regionList"></div></section>
+<section class="page" id="skills"><div class="section-head"><h2>Skill tree</h2><span class="chip" id="skillPoints"></span></div><div class="card"><p class="note">Earn one skill point each time you gain a level. Skills provide in-game rewards.</p></div><div id="skillList"></div></section>
+<section class="page" id="gear"><div class="section-head"><h2>Equipment & treasury</h2><span class="chip" id="coinCount"></span></div><div class="card"><p class="note">Earn coins from runs and spend them on equipment.</p></div><div id="gearList"></div><div class="section-head"><h2>Inventory</h2></div><div id="inventoryList"></div></section>
+<section class="page" id="bosses"><div class="section-head"><h2>Boss challenges</h2></div><div class="card"><p class="note">Bosses unlock through lifetime mileage milestones. No extra workout is required.</p></div><div id="bossList"></div></section>
+
 <nav class="nav">
  <button class="active" data-page="home" onclick="showPage('home')"><b>⌂</b>Home</button>
  <button data-page="quests" onclick="showPage('quests')"><b>⚑</b>Quests</button>
  <button data-page="achievements" onclick="showPage('achievements')"><b>✧</b>Badges</button>
  <button data-page="history" onclick="showPage('history')"><b>☷</b>History</button>
  <button data-page="profile" onclick="showPage('profile')"><b>♙</b>Profile</button>
+
+<button data-page="world" onclick="showPage('world')"><b>🌍</b>World</button>
+<button data-page="skills" onclick="showPage('skills')"><b>✦</b>Skills</button>
+<button data-page="gear" onclick="showPage('gear')"><b>🛡</b>Gear</button>
+<button data-page="bosses" onclick="showPage('bosses')"><b>🐉</b>Bosses</button>
 </nav>
 <div class="toast" id="toast"></div>
 <script>
 const KEY='runquest_v1';
 const blank=()=>({runs:[],xp:0,prestige:0,claimed:{},created:new Date().toISOString()});
 let data=load();
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return x&&Array.isArray(x.runs)?x:blank()}catch(e){return blank()}}
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(!x||!Array.isArray(x.runs))return blank();if(typeof x.lifetimeXp!=='number')x.lifetimeXp=Number(x.xp)||0;if(typeof x.coins!=='number')x.coins=0;if(typeof x.skillPoints!=='number')x.skillPoints=0;if(!x.skills)x.skills={endurance:0,speed:0,consistency:0,explorer:0};if(!x.inventory)x.inventory=[];if(!x.bosses)x.bosses={};if(!x.equipped)x.equipped='';x.version=2;return x}catch(e){return blank()}}
+function save(){data.version=2;localStorage.setItem(KEY,JSON.stringify(data));render()}
 function totalMiles(){return data.runs.reduce((s,r)=>s+Number(r.distance),0)}
 function level(){return Math.floor(data.xp/500)+1}
 function xpInLevel(){return data.xp%500}
@@ -152,8 +163,37 @@ function daysAgo(n){let d=new Date();d.setDate(d.getDate()-n);return d.toISOStri
 function weekKey(){let d=new Date(),day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toISOString().slice(0,10)}
 function sumSince(date){return data.runs.filter(r=>r.date>=date).reduce((s,r)=>s+Number(r.distance),0)}
 function sumMonth(){let m=new Date().toISOString().slice(0,7);return data.runs.filter(r=>r.date.startsWith(m)).reduce((s,r)=>s+Number(r.distance),0)}
-function checkQuests(){let gained=0;questDefs.forEach(q=>{let key=q.id+'_'+q.cycle();if(q.progress()>=q.target&&!data.claimed[key]){data.claimed[key]=true;data.xp+=q.reward;gained+=q.reward}});return gained}
+function checkQuests(){let gained=0;questDefs.forEach(q=>{let key=q.id+'_'+q.cycle();if(q.progress()>=q.target&&!data.claimed[key]){data.claimed[key]=true;let reward=Math.round(q.reward*(1+sr('explorer')*.05));data.xp+=reward;data.lifetimeXp=(data.lifetimeXp||0)+reward;gained+=reward}});return gained}
 function questHTML(q){let p=Math.min(q.target,q.progress()),done=p>=q.target;return `<div class="card"><div class="quest-row"><div class="quest-icon">${q.icon}</div><div class="grow"><div class="quest-title">${q.name}</div><div class="quest-desc">${q.desc}</div><div class="bar" style="margin-top:9px"><span style="width:${p/q.target*100}%"></span></div><div class="quest-desc">${p.toFixed(1)} / ${q.target} mi${q.target===1?'':' · '+Math.round(p/q.target*100)+'%'}</div></div><div class="reward">${done?'✓ CLAIMED':'+'+q.reward+' XP'}</div></div></div>`}
+
+const regions=[['Starting Village',0,'🏡','A quiet village where every great adventure begins.'],['Whispering Woods',25,'🌲','Ancient paths wind through a forest full of secrets.'],['Emerald Mountains',75,'⛰️','High passes test every traveler.'],['Forgotten Kingdom',150,'🏰','Ruined keeps and forgotten roads await.'],['Dragonlands',300,'🐉','A legendary realm of fire and courage.'],['Celestial Frontier',500,'🌌','Beyond the known world lies the path of legends.'],['Mythic Horizon',1000,'✨','A realm few adventurers ever reach.']];
+const skills=[['endurance','Endurance','❤️','+2% run XP per rank'],['speed','Swift Foot','💨','+2 coins per run per rank'],['consistency','Steadfast','🔥','+5 XP per run per rank'],['explorer','Pathfinder','🧭','+5% quest XP per rank']];
+const gear=[['boots','Wayfarer Boots','🥾',100],['shield','Oakwood Shield','🛡️',250],['cloak','Ranger Cloak','🧥',500],['crown','Explorer Crown','👑',1000],['relic','Dragon Relic','🔮',2000]];
+const bosses=[['guardian','Forest Guardian','🌳',25,150],['giant','Mountain Giant','🗿',75,300],['wyrm','Ancient Wyrm','🐲',150,600],['shadow','Shadow King','👑',300,1200],['titan','World Titan','⚡',500,2500]];
+function sr(id){return Number(data.skills[id])||0}
+function regionNow(){return [...regions].reverse().find(r=>totalMiles()>=r[1])||regions[0]}
+function renderRPG(){
+ let m=totalMiles(),r=regionNow(),i=regions.indexOf(r),n=regions[i+1];
+ document.getElementById('worldMiles').textContent=m.toFixed(1)+' lifetime mi';
+ document.getElementById('currentRegion').textContent=r[2]+' '+r[0];
+ document.getElementById('regionDesc').textContent=r[3];
+ document.getElementById('regionBar').style.width=(n?Math.min(100,(m-r[1])/(n[1]-r[1])*100):100)+'%';
+ document.getElementById('regionProgress').textContent=n?Math.max(0,n[1]-m).toFixed(1)+' mi to '+n[0]:'All regions explored';
+ document.getElementById('regionList').innerHTML=regions.map(x=>`<div class="rpg-card ${m>=x[1]?'':'locked'}"><div class="quest-row"><div class="quest-icon">${x[2]}</div><div class="grow"><h3>${x[0]}</h3><p>${x[3]}</p><div class="rpg-meta">${m>=x[1]?'UNLOCKED':'LOCKED · '+x[1]+' lifetime miles'}</div></div></div></div>`).join('');
+ document.getElementById('skillPoints').textContent=(data.skillPoints||0)+' skill points';
+ document.getElementById('skillList').innerHTML=skills.map(s=>{let v=sr(s[0]),can=(data.skillPoints||0)>0&&v<5;return `<div class="rpg-card"><h3>${s[2]} ${s[1]}</h3><p>${s[3]}</p><div class="skill-level">RANK ${v} / 5</div><div class="bar" style="margin:9px 0"><span style="width:${v*20}%"></span></div><button class="secondary" ${can?'':'disabled'} onclick="upgradeSkill('${s[0]}')">${v===5?'MAX RANK':can?'Spend 1 skill point':'Need a skill point'}</button></div>`}).join('');
+ document.getElementById('coinCount').textContent=(data.coins||0)+' coins';
+ document.getElementById('gearList').innerHTML=gear.map(g=>{let has=data.inventory.includes(g[0]),can=(data.coins||0)>=g[3];return `<div class="rpg-card"><h3>${g[2]} ${g[1]}</h3><div class="rpg-meta">${g[3]} coins</div><button class="secondary" style="margin-top:9px;width:100%" ${has||!can?'disabled':''} onclick="buyGear('${g[0]}')">${has?'Owned':can?'Purchase':'Not enough coins'}</button></div>`}).join('');
+ let inv=gear.filter(g=>data.inventory.includes(g[0]));
+ document.getElementById('inventoryList').innerHTML=inv.length?inv.map(g=>`<div class="card"><div class="quest-row"><div class="grow"><b>${g[2]} ${g[1]}</b><div class="quest-desc">${data.equipped===g[0]?'Equipped':'Collected'}</div></div><button class="secondary" onclick="equipGear('${g[0]}')">${data.equipped===g[0]?'Equipped':'Equip'}</button></div></div>`).join(''):'<div class="card empty">Your inventory is waiting for its first treasure.</div>';
+ document.getElementById('bossList').innerHTML=bosses.map(b=>{let ready=m>=b[3],done=!!data.bosses[b[0]];return `<div class="rpg-card ${ready?'':'locked'}"><h3>${b[2]} ${b[1]}</h3><p>Reach ${b[3]} lifetime miles.</p><div class="rpg-meta">REWARD · ${b[4]} XP + ${Math.floor(b[4]/2)} coins</div>${done?'<span class="reward">DEFEATED</span>':ready?`<button class="secondary" style="margin-top:9px;width:100%" onclick="claimBoss('${b[0]}')">Claim victory</button>`:'<span class="muted small">LOCKED</span>'}</div>`}).join('');
+}
+function upgradeSkill(id){if((data.skillPoints||0)<1||sr(id)>=5)return;data.skillPoints--;data.skills[id]++;save();toast('Skill upgraded!')}
+function buyGear(id){let g=gear.find(x=>x[0]===id);if(!g||data.inventory.includes(id)||(data.coins||0)<g[3])return;data.coins-=g[3];data.inventory.push(id);data.equipped=id;save();toast('Equipment purchased!')}
+function equipGear(id){if(!data.inventory.includes(id))return;data.equipped=id;save();toast('Equipment changed')}
+function claimBoss(id){let b=bosses.find(x=>x[0]===id);if(!b||data.bosses[id]||totalMiles()<b[3])return;data.bosses[id]=true;data.xp+=b[4];data.lifetimeXp=(data.lifetimeXp||0)+b[4];data.coins=(data.coins||0)+Math.floor(b[4]/2);save();toast(b[1]+' defeated!')}
+function ascend(){if(data.xp<5000){toast('You need 5,000 current XP');return}if(!confirm('Ascend to Prestige '+((data.prestige||0)+1)+'? Current XP resets. Runs, lifetime miles, achievements, coins, skills, and gear remain.'))return;data.lifetimeXp=(data.lifetimeXp||0)+data.xp;data.xp=0;data.prestige=(data.prestige||0)+1;save();toast('Ascension complete! Prestige '+data.prestige)}
+
 function render(){
  let miles=totalMiles(),ach=unlocked().length;
  document.getElementById('headerLevel').textContent='LVL '+level();
@@ -170,11 +210,12 @@ function render(){
  let sorted=[...data.runs].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
  document.getElementById('historyList').innerHTML=sorted.length?sorted.map(runCard).join(''):'<div class="card empty"><div class="big">📜</div>No runs recorded yet.</div>';
  document.getElementById('profileTitle').textContent=title();
- document.getElementById('profileStats').innerHTML=`<div class="quest-desc">LIFETIME MILES</div><div style="font-size:26px;font-weight:850">${miles.toFixed(2)} mi</div><div class="quest-desc" style="margin-top:12px">TOTAL XP · ${data.xp.toLocaleString()}</div><div class="quest-desc">PRESTIGE · ${data.prestige}</div><div class="quest-desc">PERSONAL BEST · ${longest().toFixed(2)} mi</div>`;
+ document.getElementById('profileStats').innerHTML=`<div class="quest-desc">LIFETIME MILES</div><div style="font-size:26px;font-weight:850">${miles.toFixed(2)} mi</div><div class="quest-desc">CURRENT XP · ${data.xp.toLocaleString()}</div><div class="quest-desc">LIFETIME XP · ${(data.lifetimeXp||data.xp).toLocaleString()}</div><div class="quest-desc">PRESTIGE · ${data.prestige}</div><div class="quest-desc">COINS · ${(data.coins||0).toLocaleString()}</div><div class="quest-desc">PERSONAL BEST · ${longest().toFixed(2)} mi</div><button class="secondary" style="width:100%;margin-top:12px" onclick="ascend()" ${data.xp>=5000?'':'disabled'}>ASCEND · 5,000 XP</button>`;
+ renderRPG();
 }
 function runCard(r){return `<div class="card"><div class="run-row"><div class="quest-icon">🏃</div><div class="grow"><div class="run-title">${Number(r.distance).toFixed(2)} mi · ${fmtPace(pace(r))}</div><div class="quest-desc">${escapeHTML(r.date)} · ${Number(r.duration).toFixed(1)} min${r.notes?' · '+escapeHTML(r.notes):''}</div></div><div class="reward">+${Math.round(r.xp)} XP</div></div><div class="actions"><button class="secondary" onclick="editRun(${r.id})">Edit</button><button class="secondary danger" onclick="deleteRun(${r.id})">Delete</button></div></div>`}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.getElementById('runForm').addEventListener('submit',e=>{e.preventDefault();let distance=Number(document.getElementById('distance').value),duration=Number(document.getElementById('duration').value),date=document.getElementById('runDate').value,notes=document.getElementById('runNotes').value.trim();if(!(distance>0&&duration>0&&date)){toast('Check your run details');return}let xp=Math.round(distance*100+25);data.runs.push({id:Date.now(),date,distance,duration,notes,xp});data.xp+=xp;let bonus=checkQuests();save();e.target.reset();document.getElementById('runDate').value=new Date().toISOString().slice(0,10);toast('Run complete! +'+xp+(bonus?' XP · Quest bonus +'+bonus+' XP':''));showPage('home')});
+document.getElementById('runForm').addEventListener('submit',e=>{e.preventDefault();let distance=Number(document.getElementById('distance').value),duration=Number(document.getElementById('duration').value),date=document.getElementById('runDate').value,notes=document.getElementById('runNotes').value.trim();if(!(distance>0&&duration>0&&date)){toast('Check your run details');return}let before=level(),xp=Math.round((distance*100+25)*(1+sr('endurance')*.02))+sr('consistency')*5;data.runs.push({id:Date.now(),date,distance,duration,notes,xp});data.xp+=xp;data.lifetimeXp=(data.lifetimeXp||0)+xp;data.skillPoints=(data.skillPoints||0)+Math.max(0,level()-before);data.coins=(data.coins||0)+10+Math.floor(distance*5)+sr('speed')*2;let bonus=checkQuests();save();e.target.reset();document.getElementById('runDate').value=new Date().toISOString().slice(0,10);toast('Run complete! +'+xp+(bonus?' XP · Quest bonus +'+bonus+' XP':''));showPage('home')});
 function deleteRun(id){if(!confirm('Delete this run? Your XP and mileage will be recalculated.'))return;data.runs=data.runs.filter(r=>r.id!==id);recalculate();save();toast('Run deleted')}
 function editRun(id){let r=data.runs.find(x=>x.id===id);if(!r)return;let d=prompt('Distance in miles:',r.distance);if(d===null)return;let t=prompt('Duration in minutes:',r.duration);if(t===null)return;let date=prompt('Date (YYYY-MM-DD):',r.date);if(date===null)return;let n=prompt('Notes:',r.notes||'');if(n===null)return;if(!(Number(d)>0&&Number(t)>0&&/^\d{4}-\d{2}-\d{2}$/.test(date))){toast('Invalid values');return}r.distance=Number(d);r.duration=Number(t);r.date=date;r.notes=n;recalculate();save();toast('Run updated')}
 function recalculate(){data.xp=data.runs.reduce((s,r)=>s+Math.round(r.distance*100+25),0);data.claimed={};checkQuests()}
